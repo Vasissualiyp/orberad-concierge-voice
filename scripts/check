@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Repository checks.
+#   scripts/check lint         ruff, eslint and prettier
+#   scripts/check unit [ARGS]  pytest without a browser
+#   scripts/check js           node --test for the pure JavaScript modules
+#   scripts/check e2e [ARGS]   browser tests, one slot of a pool shared with agentctl-core (ACTL_E2E_SLOTS, default 1)
+#   scripts/check fast         lint, sizes, unit and js
+# The interpreter (PYTHON, else .venv/bin/python, else python3) must be able to import agentctl_core.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+check_tmp=$(mktemp -d /tmp/actl-ck.XXXXXX)
+cleanup() {
+  if [[ "$check_tmp" == /tmp/actl-ck.* && -d "$check_tmp" && ! -L "$check_tmp" ]]; then
+    rm -rf -- "$check_tmp"
+  fi
+}
+trap 'rc=$?; cleanup; exit $rc' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+export TMPDIR=$check_tmp NODE_COMPILE_CACHE=$check_tmp/node
+
+PY=${PYTHON:-}
+if [[ -z "$PY" ]]; then
+  if [[ -x .venv/bin/python ]]; then PY=.venv/bin/python; else PY=python3; fi
+fi
+
+pytest_run() {
+  local rc=0
+  "$PY" -m pytest --basetemp="$(mktemp -d "$check_tmp/p.XXXX")" "$@" || rc=$?
+  if [[ $rc -eq 5 ]]; then rc=0; fi
+  return $rc
+}
+
+run_lint() {
+  if [[ ! -e node_modules ]]; then npm ci --no-audit --no-fund --loglevel=error; fi
+  "$PY" -m ruff format --check .
+  "$PY" -m ruff check .
+  npx --no-install eslint .
+  npx --no-install prettier --check --log-level warn .
+}
+
+run_js() {
+  if [[ -d tests/js && -n "$(find tests/js -name '*.test.mjs' -print -quit)" ]]; then
+    node --test "tests/js/*.test.mjs"
+  fi
+}
+
+run_e2e() {
+  local n=${ACTL_E2E_SLOTS:-1} dir="${XDG_RUNTIME_DIR:-/tmp}/actl-e2e-slots-$(id -u)" i fd
+  mkdir -p "$dir"
+  chmod 700 "$dir"
+  for ((i = 0; i < n; i++)); do
+    exec {fd}>"$dir/slot.$i"
+    if flock -n "$fd"; then
+      ACTL_E2E_SLOT=$i pytest_run -q -m e2e "$@"
+      return
+    fi
+    exec {fd}>&-
+  done
+  echo "check: all $n browser slots are busy, waiting (at most 30 min)..." >&2
+  exec {fd}>"$dir/slot.0"
+  flock -w 1800 "$fd" || { echo "check: no browser slot became free" >&2; return 1; }
+  ACTL_E2E_SLOT=0 pytest_run -q -m e2e "$@"
+}
+
+mode=${1:-fast}
+shift || true
+case "$mode" in
+  lint) run_lint ;;
+  unit) pytest_run -q -m "not e2e" "$@" ;;
+  js) run_js ;;
+  e2e) run_e2e "$@" ;;
+  fast) run_lint; PYTHON=$PY scripts/sizes; pytest_run -q -m "not e2e" "$@"; run_js ;;
+  *) echo "usage: scripts/check lint|unit|js|e2e|fast [pytest args]" >&2; exit 2 ;;
+esac
+echo "check $mode: ok"

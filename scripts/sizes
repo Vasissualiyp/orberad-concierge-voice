@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Size limits: a Python file (src, tests) at most 400 lines and a function at most 80; a
+# JavaScript file under src warns above 400 lines and fails above 600.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+PY=${PYTHON:-}
+if [[ -z "$PY" ]]; then
+  if [[ -x .venv/bin/python ]]; then PY=.venv/bin/python; else PY=python3; fi
+fi
+
+"$PY" -I - <<'PYTHON'
+import ast
+import sys
+from pathlib import Path
+
+bad = []
+for path in sorted([*Path("src").rglob("*"), *Path("tests").rglob("*")]):
+    python = path.suffix == ".py"
+    if not (python or (path.suffix in (".js", ".mjs") and path.parts[0] == "src")):
+        continue
+    text = path.read_text(encoding="utf-8")
+    lines = len(text.splitlines())
+    if lines > (400 if python else 600):
+        bad.append(f"{path}: {lines} lines")
+    elif not python and lines > 400:
+        print(f"sizes: warning: {path}: {lines} lines", file=sys.stderr)
+    if python:
+        for node in ast.walk(ast.parse(text)):
+            if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+                length = node.end_lineno - node.lineno + 1
+                if length > 80:
+                    bad.append(f"{path}:{node.lineno}: {node.name} has {length} lines")
+for line in bad:
+    print(f"sizes: {line}", file=sys.stderr)
+sys.exit(1 if bad else 0)
+PYTHON

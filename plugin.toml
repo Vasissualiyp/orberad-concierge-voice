@@ -1,0 +1,28 @@
+manifest = 1
+id = "concierge-voice"
+name = "Concierge voice"
+version = "0.1.0"
+description = "Talk to the concierge and hear its answers."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+concierge = ">=0.2"
+voice = ">=0.1"
+
+[optional]
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[entry]
+python = "actl_concierge_voice:contributor"
+
+[uses]
+network = ["none of its own: recorded audio and spoken text go where the voice plugin is set to send them"]
+files = []
+programs = []

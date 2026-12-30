@@ -1,0 +1,63 @@
+.cv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cv[hidden],
+.cv-mode[hidden],
+.cv-say[hidden] {
+  display: none;
+}
+
+.cv-mic,
+.cv-mode {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.cv-mic {
+  touch-action: none;
+}
+
+/* as strong as core's button hover rule: the pointer rests on the button while it is held */
+.cv .btn.cv-mic[data-state='recording'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.cv .btn.cv-mode[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.cv-say[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.cv-mic[data-offline],
+.cv-mode[data-offline],
+.cv-mic[aria-disabled='true'],
+.cv-say[aria-disabled='true'] {
+  opacity: 0.45;
+}
+
+.cv-said,
+.cv-time {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .cv-mic,
+  .cv-mode,
+  .cv-say {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
