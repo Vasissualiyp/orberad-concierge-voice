@@ -1,5 +1,7 @@
 # orberad-concierge-voice
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin for [Orberad](https://github.com/Vasissualiyp/orberad): talk to the
 [concierge](https://github.com/Vasissualiyp/orberad-concierge) and hear its answers.
 
