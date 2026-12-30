@@ -5,10 +5,10 @@ from __future__ import annotations
 import os
 import tomllib
 
-from agentctl_core.testing.web import ServerProcess, pair
+from orberad.testing.web import ServerProcess, pair
 
-from actl_concierge_voice import SCHEMA, contributor
 from conftest import REPO
+from orberad_concierge_voice import SCHEMA, contributor
 
 
 def test_the_manifest_needs_both_plugins() -> None:
@@ -29,8 +29,8 @@ def test_the_one_setting_is_a_harmless_switch() -> None:
 
 def test_the_web_can_change_the_switch_and_nothing_else() -> None:
     env = {
-        "ACTL_HOME": os.environ["ACTL_HOME"],
-        "ACTL_CONTRIB": "standins:concierge,standins:voice,actl_concierge_voice:contributor",
+        "ORBERAD_HOME": os.environ["ORBERAD_HOME"],
+        "ORBERAD_CONTRIB": "standins:concierge,standins:voice,orberad_concierge_voice:contributor",
         "PYTHONPATH": os.pathsep.join((str(REPO / "src"), str(REPO / "tests"))),
     }
     with ServerProcess(env=env) as server:

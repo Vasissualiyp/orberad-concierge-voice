@@ -1,5 +1,5 @@
-"""Every test is isolated by core's plugin: own ACTL_HOME, HOME and XDG roots, no ACTL_* or tmux
-from outside, no connection that leaves this machine."""
+"""Every test is isolated by core's plugin: own ORBERAD_HOME, HOME and XDG roots, no ORBERAD_* or
+tmux from outside, no connection that leaves this machine."""
 
 from __future__ import annotations
 
@@ -10,4 +10,4 @@ from pathlib import Path
 os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(Path.home() / ".cache" / "ms-playwright"))
 
 REPO = Path(__file__).resolve().parent.parent
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]

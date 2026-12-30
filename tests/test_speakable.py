@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from actl_concierge_voice import speakable
+from orberad_concierge_voice import speakable
 
 NAMES = {"c0ffe1": "demo-project"}
 

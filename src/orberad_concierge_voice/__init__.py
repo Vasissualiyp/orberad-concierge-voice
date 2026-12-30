@@ -1,4 +1,4 @@
-"""The Concierge voice plugin of agentctl-core: talk to the concierge and hear its answers.
+"""The Concierge voice plugin of orberad: talk to the concierge and hear its answers.
 
 This module only declares. It has no speech settings of its own: where speech goes, voices,
 limits and keys belong to the voice plugin. Nothing is stored or logged.
@@ -18,7 +18,7 @@ class _Contributor:
     requires: tuple[str, ...] = ("concierge", "voice")
 
     def register(self, api: Any) -> None:
-        from agentctl_core.kernel.contrib import AssetBundle, Policy, Route, SettingsSchema
+        from orberad.kernel.contrib import AssetBundle, Policy, Route, SettingsSchema
 
         from . import routes
 

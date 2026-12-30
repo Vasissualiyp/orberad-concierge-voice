@@ -12,18 +12,18 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from actl_voice.testing import (
+from orberad.auth.pairing import Pairing
+from orberad.kernel.paths import Paths
+from orberad.testing import browser
+from orberad.testing.web import ServerProcess, pair
+from orberad.web.cmd import new_pairing
+from orberad_voice.testing import (
     STT_PATH,
     TTS_PATH,
     FakeSpeechServer,
     silence_wav,
     tone_wav,
 )
-from agentctl_core.auth.pairing import Pairing
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.testing import browser
-from agentctl_core.testing.web import ServerProcess, pair
-from agentctl_core.web.cmd import new_pairing
 from playwright.sync_api import expect, sync_playwright
 
 import others
@@ -97,7 +97,7 @@ class World:
     """`start(...)` then `with world.page() as page:`."""
 
     def __init__(self, root: Path) -> None:
-        self.root, self.home = root, root / "actl"
+        self.root, self.home = root, root / "orberad"
         self.script_file = root / "script.json"
         self.project = root / "demo-project"
         self.project.mkdir()
@@ -146,7 +146,7 @@ class World:
         config.parent.mkdir(parents=True, mode=0o700)
         config.write_text("\n".join(lines) + "\n", encoding="utf-8")
         self.script_text("A fine and complete answer.")
-        env = {"ACTL_HOME": str(self.home), "ACTL_HOST_NAME": "box1"}
+        env = {"ORBERAD_HOME": str(self.home), "ORBERAD_HOST_NAME": "box1"}
         self.server = ServerProcess(env=env)
         self.server.__enter__()
         self.owner = pair(self.server.url, self.server.pair_link)
@@ -250,7 +250,7 @@ class World:
                     "request",
                     lambda r: self.requests.append((r.method, r.url, r.post_data)),
                 )
-                pairing = Pairing(Paths.from_env({"ACTL_HOME": str(self.home)}))
+                pairing = Pairing(Paths.from_env({"ORBERAD_HOME": str(self.home)}))
                 link = new_pairing(pairing, self.server.url.rstrip("/"), name="", role=role)
                 browser.paired_page(self.server, page, link["link"])
                 yield page

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createSpeech } from '../../src/actl_concierge_voice/static/speech.js';
+import { createSpeech } from '../../src/orberad_concierge_voice/static/speech.js';
 
 const ANSWER = ['The chart is drawn.', 'The tasks have names.'];
 

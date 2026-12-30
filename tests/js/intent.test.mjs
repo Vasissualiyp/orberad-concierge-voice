@@ -5,7 +5,7 @@ import {
   intent,
   plain,
   release,
-} from '../../src/actl_concierge_voice/static/logic/intent.js';
+} from '../../src/orberad_concierge_voice/static/logic/intent.js';
 
 test('a title is said without its markup, addresses and ids', () => {
   const said = {

@@ -11,7 +11,7 @@ import pytest
 
 from conftest import REPO
 
-SRC = REPO / "src" / "actl_concierge_voice"
+SRC = REPO / "src" / "orberad_concierge_voice"
 PYTHON = {p.name: p.read_text(encoding="utf-8") for p in sorted(SRC.rglob("*.py"))}
 SCRIPT = {p.name: p.read_text(encoding="utf-8") for p in sorted(SRC.rglob("*.js"))}
 
@@ -57,7 +57,9 @@ def test_the_other_plugins_are_not_imported() -> None:
                 modules |= {alias.name for alias in node.names}
             elif isinstance(node, ast.ImportFrom):
                 modules.add(node.module or "")
-        assert not {m for m in modules if m.split(".")[0] in ("actl_concierge", "actl_voice")}, name
+        assert not {
+            m for m in modules if m.split(".")[0] in ("orberad_concierge", "orberad_voice")
+        }, name
 
 
 def test_nothing_is_stored_or_logged() -> None:

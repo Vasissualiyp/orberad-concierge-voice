@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from agentctl_core.kernel.errors import NotFound
-from agentctl_core.testing.web import StubBackend
+from orberad.kernel.errors import NotFound
+from orberad.testing.web import StubBackend
 
 SECRET = "sk-ant-" + "B" * 30
 ANSWERS = {

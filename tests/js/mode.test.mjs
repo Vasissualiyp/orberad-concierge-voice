@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { planLine, readMode, writeMode } from '../../src/actl_concierge_voice/static/logic/mode.js';
+import {
+  planLine,
+  readMode,
+  writeMode,
+} from '../../src/orberad_concierge_voice/static/logic/mode.js';
 
 function device() {
   const kept = new Map();

@@ -20,7 +20,7 @@ commands = []
 services = []
 
 [entry]
-python = "actl_concierge_voice:contributor"
+python = "orberad_concierge_voice:contributor"
 
 [uses]
 network = ["none of its own: recorded audio and spoken text go where the voice plugin is set to send them"]

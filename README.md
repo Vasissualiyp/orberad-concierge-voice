@@ -1,7 +1,7 @@
-# actl-concierge-voice
+# orberad-concierge-voice
 
-A plugin for [agentctl-core](https://github.com/Vasissualiyp/agentctl-core): talk to the
-[concierge](https://github.com/Vasissualiyp/actl-concierge) and hear its answers.
+A plugin for [Orberad](https://github.com/Vasissualiyp/orberad): talk to the
+[concierge](https://github.com/Vasissualiyp/orberad-concierge) and hear its answers.
 
 ![After saying "yes" to a plan: the confirmation sheet, with Cancel and Send, beside the concierge](docs/screenshots/confirm-sheet.png)
 
@@ -29,25 +29,25 @@ The pictures show made-up data, a stand-in speech server and a stand-in micropho
 
 ## What you need
 
-- agentctl-core 1.13 or newer (below 2).
-- The plugin [concierge](https://github.com/Vasissualiyp/actl-concierge), 0.2 or newer (required).
-- The plugin [voice](https://github.com/Vasissualiyp/actl-voice), 0.1 or newer (required), with a speech-to-text server
+- Orberad 1.13 or newer (below 2).
+- The plugin [concierge](https://github.com/Vasissualiyp/orberad-concierge), 0.2 or newer (required).
+- The plugin [voice](https://github.com/Vasissualiyp/orberad-voice), 0.1 or newer (required), with a speech-to-text server
   or provider. Voice mode and the speaker buttons also need text-to-speech. Without speech to text nothing is shown.
 - A browser with a microphone, which means HTTPS or `localhost`.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad).
 2. Add the three plugins, the needed ones first:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-concierge
-   actl plugin add https://github.com/Vasissualiyp/actl-voice
-   actl plugin add https://github.com/Vasissualiyp/actl-concierge-voice
+   orberad plugin add https://github.com/Vasissualiyp/orberad-concierge
+   orberad plugin add https://github.com/Vasissualiyp/orberad-voice
+   orberad plugin add https://github.com/Vasissualiyp/orberad-concierge-voice
    ```
 
-3. Set up speech in `~/.config/agentctl-core/config.toml`. For two servers on your own machine (how to start them:
-   [actl-voice](https://github.com/Vasissualiyp/actl-voice)):
+3. Set up speech in `~/.config/orberad/config.toml`. For two servers on your own machine (how to start them:
+   [orberad-voice](https://github.com/Vasissualiyp/orberad-voice)):
 
    ```toml
    [plugins.voice]
@@ -61,27 +61,27 @@ The pictures show made-up data, a stand-in speech server and a stand-in micropho
    models_on = true
    ```
 
-4. Restart the web server with `actl web restart`.
+4. Restart the web server with `orberad web restart`.
 5. Open the web page and press `c`. A microphone and **Voice mode** stand under the box.
 
-**From a checkout** instead of `actl plugin add`, name the directories in `config.toml`, then restart:
+**From a checkout** instead of `orberad plugin add`, name the directories in `config.toml`, then restart:
 
 ```toml
 [plugins]
-paths = ["/home/alice/src/actl-concierge", "/home/alice/src/actl-voice", "/home/alice/src/actl-concierge-voice"]
+paths = ["/home/alice/src/orberad-concierge", "/home/alice/src/orberad-voice", "/home/alice/src/orberad-concierge-voice"]
 ```
 
 **Update, switch off, remove:**
 
 ```sh
-actl plugin update concierge-voice
-actl plugin disable concierge-voice       # and: actl plugin enable concierge-voice
-actl plugin remove concierge-voice        # keeps its settings and state; --purge deletes them
-actl web restart                # after any of these
+orberad plugin update concierge-voice
+orberad plugin disable concierge-voice       # and: orberad plugin enable concierge-voice
+orberad plugin remove concierge-voice        # keeps its settings and state; --purge deletes them
+orberad web restart                # after any of these
 ```
 
 A directory named in `paths` cannot be removed with `remove`: take it out of the file. See
-[Plugins](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+[Plugins](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -131,19 +131,19 @@ It says whether voice mode starts on, on a device that never chose.
 ## Development
 
 ```
-git clone https://github.com/Vasissualiyp/actl-concierge-voice actl-concierge-voice && cd actl-concierge-voice
+git clone https://github.com/Vasissualiyp/orberad-concierge-voice orberad-concierge-voice && cd orberad-concierge-voice
 python -m venv .venv
-.venv/bin/pip install -e "<agentctl-core checkout>[dev]" -e ".[dev]"
+.venv/bin/pip install -e "<orberad checkout>[dev]" -e ".[dev]"
 .venv/bin/python -m pytest            # no PYTHONPATH needed
 scripts/check fast                    # ruff, eslint, prettier, sizes, unit and JavaScript tests
 scripts/check e2e                     # the browser tests (Playwright)
-actl plugin check .
+orberad plugin check .
 ```
 
 The browser tests run all three plugins on a real server. They find the other two as packages installed with `-e` from
-their checkouts, or through `ACTL_CONCIERGE=<checkout>` and `ACTL_VOICE=<checkout>`; without them they are skipped, with
+their checkouts, or through `ORBERAD_CONCIERGE=<checkout>` and `ORBERAD_VOICE=<checkout>`; without them they are skipped, with
 the reason. No test starts a real model or a real agent or reaches a real speech service: the speech server and the
-microphone are the fakes of `actl_voice.testing`. Tests with agents in them need `tmux`.
+microphone are the fakes of `orberad_voice.testing`. Tests with agents in them need `tmux`.
 
 The lint and JavaScript tests need Node.
 

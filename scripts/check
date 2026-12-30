@@ -3,15 +3,15 @@
 #   scripts/check lint         ruff, eslint and prettier
 #   scripts/check unit [ARGS]  pytest without a browser
 #   scripts/check js           node --test for the pure JavaScript modules
-#   scripts/check e2e [ARGS]   browser tests, one slot of a pool shared with agentctl-core (ACTL_E2E_SLOTS, default 1)
+#   scripts/check e2e [ARGS]   browser tests, one slot of a pool shared with orberad (ORBERAD_E2E_SLOTS, default 1)
 #   scripts/check fast         lint, sizes, unit and js
-# The interpreter (PYTHON, else .venv/bin/python, else python3) must be able to import agentctl_core.
+# The interpreter (PYTHON, else .venv/bin/python, else python3) must be able to import orberad.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-check_tmp=$(mktemp -d /tmp/actl-ck.XXXXXX)
+check_tmp=$(mktemp -d /tmp/orberad-ck.XXXXXX)
 cleanup() {
-  if [[ "$check_tmp" == /tmp/actl-ck.* && -d "$check_tmp" && ! -L "$check_tmp" ]]; then
+  if [[ "$check_tmp" == /tmp/orberad-ck.* && -d "$check_tmp" && ! -L "$check_tmp" ]]; then
     rm -rf -- "$check_tmp"
   fi
 }
@@ -47,13 +47,13 @@ run_js() {
 }
 
 run_e2e() {
-  local n=${ACTL_E2E_SLOTS:-1} dir="${XDG_RUNTIME_DIR:-/tmp}/actl-e2e-slots-$(id -u)" i fd
+  local n=${ORBERAD_E2E_SLOTS:-1} dir="${XDG_RUNTIME_DIR:-/tmp}/orberad-e2e-slots-$(id -u)" i fd
   mkdir -p "$dir"
   chmod 700 "$dir"
   for ((i = 0; i < n; i++)); do
     exec {fd}>"$dir/slot.$i"
     if flock -n "$fd"; then
-      ACTL_E2E_SLOT=$i pytest_run -q -m e2e "$@"
+      ORBERAD_E2E_SLOT=$i pytest_run -q -m e2e "$@"
       return
     fi
     exec {fd}>&-
@@ -61,7 +61,7 @@ run_e2e() {
   echo "check: all $n browser slots are busy, waiting (at most 30 min)..." >&2
   exec {fd}>"$dir/slot.0"
   flock -w 1800 "$fd" || { echo "check: no browser slot became free" >&2; return 1; }
-  ACTL_E2E_SLOT=0 pytest_run -q -m e2e "$@"
+  ORBERAD_E2E_SLOT=0 pytest_run -q -m e2e "$@"
 }
 
 mode=${1:-fast}

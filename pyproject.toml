@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-concierge-voice"
+name = "orberad-concierge-voice"
 dynamic = ["version"]
-description = "The Concierge voice plugin of agentctl-core."
+description = "The Concierge voice plugin of orberad."
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
@@ -16,10 +16,10 @@ dependencies = []
 dev = ["pytest>=8", "pytest-timeout>=2.3", "playwright==1.64.0", "ruff==0.17.4"]
 
 [tool.hatch.version]
-path = "src/actl_concierge_voice/__init__.py"
+path = "src/orberad_concierge_voice/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_concierge_voice"]
+packages = ["src/orberad_concierge_voice"]
 
 [tool.ruff]
 line-length = 100
@@ -34,7 +34,7 @@ ignore = ["S101", "PLR0913", "PLR2004", "PLR0911", "PLR0912", "PLC0415", "RUF001
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S", "PLR", "B011"]
 # moved as it was: its loops are not restructured
-"src/actl_concierge_voice/speakable.py" = ["PLW2901", "SIM108"]
+"src/orberad_concierge_voice/speakable.py" = ["PLW2901", "SIM108"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

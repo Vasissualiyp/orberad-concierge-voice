@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import re
 
-from agentctl_core.kernel import redact
+from orberad.kernel import redact
 
 VOICE_WORDS = 60
 READ_WORDS = 200

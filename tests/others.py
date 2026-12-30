@@ -1,7 +1,7 @@
 """The other two plugins, for the tests that need them: where their trees are.
 
-A tree is found from ``ACTL_CONCIERGE`` / ``ACTL_VOICE`` (the directory with its plugin.toml), else
-from the installed package when that is an editable install of such a tree."""
+A tree is found from ``ORBERAD_CONCIERGE`` / ``ORBERAD_VOICE`` (the directory with its
+plugin.toml), else from the installed package when that is an editable install of such a tree."""
 
 from __future__ import annotations
 
@@ -9,13 +9,13 @@ import importlib.util
 import os
 from pathlib import Path
 
-NAMES = {"concierge": "actl_concierge", "voice": "actl_voice"}
-# read now: each test's isolation takes ACTL_* out of the environment
-GIVEN = {name: os.environ.get(f"ACTL_{name.upper()}") for name in NAMES}
+NAMES = {"concierge": "orberad_concierge", "voice": "orberad_voice"}
+# read now: each test's isolation takes ORBERAD_* out of the environment
+GIVEN = {name: os.environ.get(f"ORBERAD_{name.upper()}") for name in NAMES}
 
 
 def tree(plugin: str) -> Path | None:
-    module, variable = NAMES[plugin], f"ACTL_{plugin.upper()}"
+    module, variable = NAMES[plugin], f"ORBERAD_{plugin.upper()}"
     given = GIVEN[plugin]
     if given:
         found = Path(given).resolve()
@@ -34,5 +34,5 @@ def missing(*plugins: str) -> str:
     lacking = [p for p in plugins if tree(p) is None]
     if not lacking:
         return ""
-    how = " and ".join(f"ACTL_{p.upper()}=/path/to/actl-{p}" for p in lacking)
+    how = " and ".join(f"ORBERAD_{p.upper()}=/path/to/orberad-{p}" for p in lacking)
     return f"needs the plugin(s) {', '.join(lacking)}: set {how}, or install them editable"

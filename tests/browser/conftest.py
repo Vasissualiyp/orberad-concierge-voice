@@ -1,4 +1,4 @@
-"""The plugin in a real browser over a real `actl web serve` with all three plugins in
+"""The plugin in a real browser over a real `orberad web serve` with all three plugins in
 `[plugins] paths`: the concierge's scripted engine, a fake speech server and a fake microphone
 that plays a generated tone. Pictures go to `tests/browser/shots/`."""
 

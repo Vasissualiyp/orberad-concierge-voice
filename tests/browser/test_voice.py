@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 import pytest
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import expect
 from world import View, until
 
@@ -132,7 +132,7 @@ def test_a_second_view_neither_asks_nor_speaks_a_second_time(world) -> None:
         # a second view of the same window: what a workspace pane makes
         page.evaluate(
             """async () => {
-              const { points, sdkFor } = await import('@actl/sdk');
+              const { points, sdkFor } = await import('@orberad/sdk');
               const sdk = sdkFor('concierge');
               const panel = points.items('core.panels').find((p) => p.type === 'concierge');
               const host = document.body.appendChild(document.createElement('div'));

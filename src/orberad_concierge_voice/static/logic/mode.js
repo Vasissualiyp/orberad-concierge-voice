@@ -1,6 +1,6 @@
 // Whether voice mode is on, remembered per device. Pure: the storage is passed in.
 
-export const MODE_KEY = 'actl.concierge-voice.mode';
+export const MODE_KEY = 'orberad.concierge-voice.mode';
 
 /** The remembered choice, else `fallback`. */
 export function readMode(storage, fallback = false) {

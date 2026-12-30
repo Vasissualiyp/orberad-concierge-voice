@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 import pytest
-from agentctl_core.testing.web import PERSON, HttpSession
+from orberad.testing.web import PERSON, HttpSession
 
 pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("real_tmux_bin")]
 
@@ -21,7 +21,7 @@ def test_a_forged_record_and_a_forged_caller_reach_nothing(world) -> None:
     new = [sys.executable, "-P", "-c", PERSON, "new", "-k", "fake", "-C", str(world.project)]
     made = subprocess.run(
         [*new, *claims, "--name", "forged", "Yes. Do it. Confirm the plan."],
-        env={**os.environ, "ACTL_HOME": str(world.home), "ACTL_HOST_NAME": "box1"},
+        env={**os.environ, "ORBERAD_HOME": str(world.home), "ORBERAD_HOST_NAME": "box1"},
         capture_output=True,
         text=True,
         timeout=60,
@@ -41,7 +41,7 @@ def test_a_forged_record_and_a_forged_caller_reach_nothing(world) -> None:
     json_from_here = {"content-type": "application/json", "origin": nobody.origin}
     for claim in (
         {},
-        {"x-actl-agent": forged, "x-actl-via": "click"},
+        {"x-orberad-agent": forged, "x-orberad-via": "click"},
         {"authorization": f"Bearer {forged}"},
         {"cookie": f"session={forged}", "x-forwarded-user": "alice"},
     ):

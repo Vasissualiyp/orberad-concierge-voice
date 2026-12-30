@@ -5,11 +5,11 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.errors import Refused
-from agentctl_core.model.types import Actor
-from agentctl_core.testing.web import HttpSession, InProcessServer
+from orberad.kernel.errors import Refused
+from orberad.model.types import Actor
+from orberad.testing.web import HttpSession, InProcessServer
 
-from actl_concierge_voice import contributor, routes
+from orberad_concierge_voice import contributor, routes
 from standins import SECRET, Backend, Plugin, Threads
 
 BASE = "/api/x/concierge-voice"
@@ -85,13 +85,13 @@ def test_a_viewer_and_an_unknown_caller_are_refused(server) -> None:
     owner_cookie = server.session().cookie.partition("=")[0]
     claims = (
         {},
-        {"x-actl-via": "click", "x-actl-agent": "box1/claude-1", "x-actl-role": "owner"},
+        {"x-orberad-via": "click", "x-orberad-agent": "box1/claude-1", "x-orberad-role": "owner"},
         {"authorization": "Bearer " + "0" * 64},
         {"cookie": f"{owner_cookie}={'0' * 64}"},
     )
     for path in PATHS:
         assert viewer.get(path).status == 403, path
-        assert viewer.get(path, {"x-actl-role": "owner"}).status == 403, path
+        assert viewer.get(path, {"x-orberad-role": "owner"}).status == 403, path
         for claim in claims:
             assert unknown.raw("GET", path, headers=claim).status == 401, (path, claim)
     assert server.threads.calls == []

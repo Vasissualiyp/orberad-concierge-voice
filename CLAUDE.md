@@ -1,6 +1,6 @@
-# actl-concierge-voice
+# orberad-concierge-voice
 
-A plugin for agentctl-core (`plugin.toml`, `src/actl_concierge_voice/`). It uses only the interfaces documented in the
+A plugin for orberad (`plugin.toml`, `src/orberad_concierge_voice/`). It uses only the interfaces documented in the
 base's `docs/interfaces.md` and in the "For other plugins" sections of `concierge` and `voice`; it never edits them and
 never imports them.
 
